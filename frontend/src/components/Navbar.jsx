@@ -13,53 +13,55 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <nav className="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="text-xl font-bold text-blue-600">ShopGo</Link>
+          <Link to="/" className="text-xl font-bold bg-gradient-to-r from-violet-400 to-pink-400 bg-clip-text text-transparent">
+            ShopGo
+          </Link>
 
           <div className="flex items-center gap-6">
             <NavLink to="/products" className={({ isActive }) =>
-              `text-sm font-medium transition-colors ${isActive ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}`
+              `text-sm font-medium transition-colors ${isActive ? 'text-violet-400' : 'text-slate-400 hover:text-slate-100'}`
             }>
-              Products
+              Товары
             </NavLink>
 
             {user ? (
               <>
                 <NavLink to="/cart" className={({ isActive }) =>
-                  `relative text-sm font-medium transition-colors ${isActive ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}`
+                  `relative text-sm font-medium transition-colors ${isActive ? 'text-violet-400' : 'text-slate-400 hover:text-slate-100'}`
                 }>
-                  Cart
+                  Корзина
                   {count > 0 && (
-                    <span className="absolute -top-2 -right-3 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                    <span className="absolute -top-2 -right-3 bg-violet-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
                       {count > 9 ? '9+' : count}
                     </span>
                   )}
                 </NavLink>
                 <NavLink to="/orders" className={({ isActive }) =>
-                  `text-sm font-medium transition-colors ${isActive ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}`
+                  `text-sm font-medium transition-colors ${isActive ? 'text-violet-400' : 'text-slate-400 hover:text-slate-100'}`
                 }>
-                  Orders
+                  Заказы
                 </NavLink>
                 {user.role === 'admin' && (
                   <NavLink to="/admin" className={({ isActive }) =>
-                    `text-sm font-medium transition-colors ${isActive ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}`
+                    `text-sm font-medium transition-colors ${isActive ? 'text-violet-400' : 'text-slate-400 hover:text-slate-100'}`
                   }>
-                    Admin
+                    Админ
                   </NavLink>
                 )}
                 <div className="flex items-center gap-3">
-                  <span className="text-sm text-gray-500">{user.name}</span>
-                  <button onClick={handleLogout} className="text-sm text-red-500 hover:text-red-700 font-medium">
-                    Logout
+                  <span className="text-sm text-slate-500">{user.name}</span>
+                  <button onClick={handleLogout} className="text-sm text-red-400 hover:text-red-300 font-medium transition-colors">
+                    Выйти
                   </button>
                 </div>
               </>
             ) : (
               <div className="flex items-center gap-3">
-                <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-gray-900">Login</Link>
-                <Link to="/register" className="btn-primary text-sm py-1.5">Register</Link>
+                <Link to="/login" className="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Войти</Link>
+                <Link to="/register" className="btn-primary text-sm py-1.5">Регистрация</Link>
               </div>
             )}
           </div>

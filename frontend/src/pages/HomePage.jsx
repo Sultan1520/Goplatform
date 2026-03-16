@@ -24,28 +24,33 @@ export default function HomePage() {
   return (
     <div className="space-y-12">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-10 text-white text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to ShopGo</h1>
-        <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
-          Discover quality products at great prices. Built with Go + React.
-        </p>
-        <Link to="/products" className="inline-block bg-white text-blue-700 font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 transition-colors">
-          Shop Now →
-        </Link>
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-950 via-slate-900 to-slate-950 rounded-2xl p-10 text-center border border-violet-900/50">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-900/20 via-transparent to-transparent" />
+        <div className="relative">
+          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-violet-300 to-pink-300 bg-clip-text text-transparent">
+            Добро пожаловать в ShopGo
+          </h1>
+          <p className="text-slate-400 text-lg mb-8 max-w-xl mx-auto">
+            Качественные товары по отличным ценам. Built with Go + React.
+          </p>
+          <Link to="/products" className="inline-block bg-violet-600 hover:bg-violet-500 text-white font-semibold px-8 py-3 rounded-xl transition-all duration-200 shadow-lg shadow-violet-900/50">
+            Перейти в магазин →
+          </Link>
+        </div>
       </section>
 
       {/* Categories */}
       <section>
-        <h2 className="text-2xl font-bold text-gray-900 mb-5">Shop by Category</h2>
+        <h2 className="text-2xl font-bold text-slate-100 mb-5">Категории</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {categories.map(cat => (
             <Link
               key={cat.id}
               to={`/products?category=${cat.id}`}
-              className="card p-4 text-center hover:shadow-md transition-shadow group"
+              className="card p-4 text-center hover:border-violet-700 transition-all group"
             >
               <div className="text-2xl mb-2">🛍️</div>
-              <p className="text-sm font-medium text-gray-700 group-hover:text-blue-600">{cat.name}</p>
+              <p className="text-sm font-medium text-slate-400 group-hover:text-violet-400 transition-colors">{cat.name}</p>
             </Link>
           ))}
         </div>
@@ -54,9 +59,9 @@ export default function HomePage() {
       {/* Featured Products */}
       <section>
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-2xl font-bold text-gray-900">Featured Products</h2>
-          <Link to="/products" className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-            View all →
+          <h2 className="text-2xl font-bold text-slate-100">Популярные товары</h2>
+          <Link to="/products" className="text-violet-400 hover:text-violet-300 text-sm font-medium transition-colors">
+            Все товары →
           </Link>
         </div>
         {loading ? (

@@ -6,9 +6,9 @@ export default function Pagination({ page, totalPages, onChange }) {
       <button
         onClick={() => onChange(page - 1)}
         disabled={page <= 1}
-        className="px-3 py-1.5 text-sm rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="px-3 py-1.5 text-sm rounded-lg border border-slate-700 bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
-        ← Prev
+        ← Назад
       </button>
 
       <div className="flex gap-1">
@@ -21,13 +21,15 @@ export default function Pagination({ page, totalPages, onChange }) {
           }, [])
           .map((p, i) =>
             p === '...' ? (
-              <span key={`dots-${i}`} className="px-2 py-1.5 text-sm text-gray-400">…</span>
+              <span key={`dots-${i}`} className="px-2 py-1.5 text-sm text-slate-500">…</span>
             ) : (
               <button
                 key={p}
                 onClick={() => onChange(p)}
                 className={`px-3 py-1.5 text-sm rounded-lg font-medium transition-colors ${
-                  p === page ? 'bg-blue-600 text-white' : 'border border-gray-200 hover:bg-gray-50'
+                  p === page
+                    ? 'bg-violet-600 text-white shadow-lg shadow-violet-900/40'
+                    : 'border border-slate-700 bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-200'
                 }`}
               >
                 {p}
@@ -39,9 +41,9 @@ export default function Pagination({ page, totalPages, onChange }) {
       <button
         onClick={() => onChange(page + 1)}
         disabled={page >= totalPages}
-        className="px-3 py-1.5 text-sm rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="px-3 py-1.5 text-sm rounded-lg border border-slate-700 bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
-        Next →
+        Вперёд →
       </button>
     </div>
   )

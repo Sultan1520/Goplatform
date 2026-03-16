@@ -38,7 +38,7 @@ export default function ProductsPage() {
         setProducts(d.products || [])
         setMeta({ total: d.total, page: d.page, total_pages: d.total_pages })
       })
-      .catch(() => setError('Failed to load products'))
+      .catch(() => setError('Не удалось загрузить товары'))
       .finally(() => setLoading(false))
   }, [search, category, page])
 
@@ -63,8 +63,8 @@ export default function ProductsPage() {
         onChange={v => setParam('category', v)}
       />
 
-      <div className="flex items-center justify-between text-sm text-gray-500">
-        <span>{meta.total} product{meta.total !== 1 ? 's' : ''} found</span>
+      <div className="flex items-center justify-between text-sm text-slate-500">
+        <span>Найдено: {meta.total} товар(ов)</span>
       </div>
 
       <ErrorMessage message={error} />
@@ -72,7 +72,7 @@ export default function ProductsPage() {
       {loading ? (
         <Loader className="py-16" />
       ) : products.length === 0 ? (
-        <EmptyState icon="🔍" title="No products found" description="Try a different search or category" />
+        <EmptyState icon="🔍" title="Товары не найдены" description="Попробуйте другой запрос или категорию" />
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">

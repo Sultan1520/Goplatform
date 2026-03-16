@@ -23,7 +23,7 @@ export default function LoginPage() {
       await login(form.email, form.password)
       navigate(from, { replace: true })
     } catch (e) {
-      setError(e.response?.data?.error || 'Login failed')
+      setError(e.response?.data?.error || 'Ошибка входа')
     } finally {
       setLoading(false)
     }
@@ -32,14 +32,14 @@ export default function LoginPage() {
   return (
     <div className="max-w-md mx-auto mt-16">
       <div className="card p-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome back</h1>
-        <p className="text-gray-500 mb-6">Sign in to your account</p>
+        <h1 className="text-2xl font-bold text-slate-100 mb-2">Добро пожаловать</h1>
+        <p className="text-slate-500 mb-6">Войдите в свой аккаунт</p>
 
         <ErrorMessage message={error} className="mb-4" />
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-slate-400 mb-1">Email</label>
             <input
               type="email"
               name="email"
@@ -51,7 +51,7 @@ export default function LoginPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-slate-400 mb-1">Пароль</label>
             <input
               type="password"
               name="password"
@@ -63,13 +63,13 @@ export default function LoginPage() {
             />
           </div>
           <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading ? 'Входим...' : 'Войти'}
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-500 mt-5">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-blue-600 font-medium hover:underline">Register</Link>
+        <p className="text-center text-sm text-slate-500 mt-5">
+          Нет аккаунта?{' '}
+          <Link to="/register" className="text-violet-400 font-medium hover:text-violet-300 transition-colors">Зарегистрироваться</Link>
         </p>
       </div>
     </div>

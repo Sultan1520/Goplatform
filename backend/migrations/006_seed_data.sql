@@ -2,7 +2,7 @@
 
 -- Admin user (password: admin123)
 INSERT INTO users (name, email, password_hash, role) VALUES
-    ('Admin', 'admin@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin')
+    ('Admin', 'admin@example.com', '$2a$10$9bD2ILK0LioQzjO7jAzTK.iH5vb6pciJ9jdUGegOyJB/Rt91u16tC', 'admin')
 ON CONFLICT (email) DO NOTHING;
 
 -- Categories

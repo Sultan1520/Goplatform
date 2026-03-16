@@ -1,0 +1,58 @@
+services:
+
+  # ── База данных ───────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: shopgo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       mini_ecommerce
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: 12345678
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Миграции и seed запускаются автоматически при первом старте
+      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mini_ecommerce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Go бэкенд ─────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: shopgo_backend
+    restart: unless-stopped
+    environment:
+      APP_PORT:      8080
+      APP_ENV:       production
+      DB_HOST:       postgres
+      DB_PORT:       5432
+      DB_USER:       postgres
+      DB_PASSWORD:   12345678
+      DB_NAME:       mini_ecommerce
+      DB_SSLMODE:    disable
+      JWT_SECRET:    change_this_secret_in_production
+      JWT_EXPIRES_IN: 24h
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Не публикуем порт наружу — nginx обращается к нему внутри сети
+
+  # ── React фронтенд (nginx) ────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shopgo_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

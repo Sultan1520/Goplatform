@@ -20,7 +20,7 @@ export default function RegisterPage() {
       await register(form.name, form.email, form.password)
       navigate('/')
     } catch (e) {
-      setError(e.response?.data?.error || 'Registration failed')
+      setError(e.response?.data?.error || 'Ошибка регистрации')
     } finally {
       setLoading(false)
     }
@@ -29,26 +29,26 @@ export default function RegisterPage() {
   return (
     <div className="max-w-md mx-auto mt-16">
       <div className="card p-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Create account</h1>
-        <p className="text-gray-500 mb-6">Join ShopGo today</p>
+        <h1 className="text-2xl font-bold text-slate-100 mb-2">Создать аккаунт</h1>
+        <p className="text-slate-500 mb-6">Присоединяйтесь к ShopGo</p>
 
         <ErrorMessage message={error} className="mb-4" />
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+            <label className="block text-sm font-medium text-slate-400 mb-1">Имя</label>
             <input
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
               className="input-field"
-              placeholder="John Doe"
+              placeholder="Иван Иванов"
               required
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-slate-400 mb-1">Email</label>
             <input
               type="email"
               name="email"
@@ -60,26 +60,26 @@ export default function RegisterPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-slate-400 mb-1">Пароль</label>
             <input
               type="password"
               name="password"
               value={form.password}
               onChange={handleChange}
               className="input-field"
-              placeholder="Min 6 characters"
+              placeholder="Минимум 6 символов"
               minLength={6}
               required
             />
           </div>
           <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-            {loading ? 'Creating account...' : 'Create Account'}
+            {loading ? 'Создаём аккаунт...' : 'Зарегистрироваться'}
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-500 mt-5">
-          Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 font-medium hover:underline">Sign in</Link>
+        <p className="text-center text-sm text-slate-500 mt-5">
+          Уже есть аккаунт?{' '}
+          <Link to="/login" className="text-violet-400 font-medium hover:text-violet-300 transition-colors">Войти</Link>
         </p>
       </div>
     </div>

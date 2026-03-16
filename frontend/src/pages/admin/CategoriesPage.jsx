@@ -15,7 +15,7 @@ export default function AdminCategoriesPage() {
     setLoading(true)
     categoriesAPI.getAll()
       .then(res => setCategories(res.data.data || []))
-      .catch(() => setError('Failed to load categories'))
+      .catch(() => setError('Не удалось загрузить категории'))
       .finally(() => setLoading(false))
   }
 
@@ -31,7 +31,7 @@ export default function AdminCategoriesPage() {
       setNewName('')
       load()
     } catch (e) {
-      setCreateError(e.response?.data?.error || 'Failed to create category')
+      setCreateError(e.response?.data?.error || 'Не удалось создать категорию')
     } finally {
       setCreating(false)
     }
@@ -39,21 +39,21 @@ export default function AdminCategoriesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Categories</h1>
+      <h1 className="text-2xl font-bold text-slate-100 mb-6">Категории</h1>
 
       <div className="card p-5 mb-6 max-w-md">
-        <h2 className="font-semibold text-gray-700 mb-3">Add New Category</h2>
+        <h2 className="font-semibold text-slate-300 mb-3">Добавить категорию</h2>
         <ErrorMessage message={createError} className="mb-3" />
         <form onSubmit={handleCreate} className="flex gap-2">
           <input
             value={newName}
             onChange={e => setNewName(e.target.value)}
             className="input-field"
-            placeholder="Category name"
+            placeholder="Название категории"
             required
           />
           <button type="submit" disabled={creating} className="btn-primary whitespace-nowrap">
-            {creating ? '...' : 'Add'}
+            {creating ? '...' : 'Добавить'}
           </button>
         </form>
       </div>
@@ -63,27 +63,27 @@ export default function AdminCategoriesPage() {
       {loading ? <Loader className="py-12" /> : (
         <div className="card overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-gray-500 uppercase text-xs">
+            <thead className="bg-slate-800 text-slate-400 uppercase text-xs">
               <tr>
                 <th className="px-5 py-3 text-left">ID</th>
-                <th className="px-5 py-3 text-left">Name</th>
-                <th className="px-5 py-3 text-left">Created</th>
+                <th className="px-5 py-3 text-left">Название</th>
+                <th className="px-5 py-3 text-left">Создано</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-800">
               {categories.map(c => (
-                <tr key={c.id} className="hover:bg-gray-50">
-                  <td className="px-5 py-3 text-gray-500">#{c.id}</td>
-                  <td className="px-5 py-3 font-medium text-gray-900">{c.name}</td>
-                  <td className="px-5 py-3 text-gray-500">
-                    {new Date(c.created_at).toLocaleDateString()}
+                <tr key={c.id} className="hover:bg-slate-800/50 transition-colors">
+                  <td className="px-5 py-3 text-slate-500">#{c.id}</td>
+                  <td className="px-5 py-3 font-medium text-slate-100">{c.name}</td>
+                  <td className="px-5 py-3 text-slate-500">
+                    {new Date(c.created_at).toLocaleDateString('ru-KZ')}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
           {categories.length === 0 && (
-            <p className="text-center text-gray-500 py-8">No categories yet</p>
+            <p className="text-center text-slate-500 py-8">Категорий пока нет</p>
           )}
         </div>
       )}

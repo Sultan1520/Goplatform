@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function SearchBar({ value, onChange, placeholder = 'Search products...' }) {
+export default function SearchBar({ value, onChange, placeholder = 'Поиск товаров...' }) {
   const [input, setInput] = useState(value || '')
 
   const handleSubmit = (e) => {
@@ -17,7 +17,7 @@ export default function SearchBar({ value, onChange, placeholder = 'Search produ
         placeholder={placeholder}
         className="input-field"
       />
-      <button type="submit" className="btn-primary px-5 whitespace-nowrap">Search</button>
+      <button type="submit" className="btn-primary px-5 whitespace-nowrap">Найти</button>
       {input && (
         <button
           type="button"

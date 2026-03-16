@@ -1,7 +1,7 @@
 export default function ErrorMessage({ message, className = '' }) {
   if (!message) return null
   return (
-    <div className={`bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg ${className}`}>
+    <div className={`bg-red-950 border border-red-800 text-red-400 px-4 py-3 rounded-lg ${className}`}>
       {message}
     </div>
   )
